@@ -1,0 +1,16 @@
+/results
+/logs*
+/pretrained_models
+__pycache__/
+*.pyc
+*.mp4
+*.pth
+*.pth.tar
+*.pptx
+*.png
+*.csv
+*.zip
+/test/*
+/backuplog/*
+/dataset/*
+/wafer_raw_data/*

@@ -1,0 +1,52 @@
+DEVICE: cuda:0
+ndomains: 2
+output_path: ./results
+output_name: resnet34_baseline
+iterations: 30
+test_interval: 2
+seed: 42
+warmup: True
+pretrained_models: ./pretrained_models/wafer
+lamda: 0.1 # value of lamda for Domain Adaptation (adentropy loss)
+save_models: True
+thresh_ViT: 0.6
+thresh_CNN: 0.9
+
+dataset:
+  method: SSDA
+  data_root: ./dataset
+  data_label: ./dataset/wafer_ssda
+  num_workers: 2
+  target_shot: 3 # SSDA: 3 - UDA: 0
+  use_cgct_mask: False
+
+  source:
+    name: mixedwm38
+    batch_size: 32
+  target:
+    name: wm811k
+    batch_size: 32
+
+  prep:
+    params:
+      resize_size: 256
+      crop_size: 224
+
+optimizer:
+  lr_cnn: 0.01 # learning rate for CNN branch
+  momentum: 0.9
+  weight_decay: 0.0005
+  nesterov: True
+
+Architecture:
+  Backbone: 
+    name_1: 
+    pretrained_1: 
+    name_2: resnet34
+    pretrained_2: 
+
+  Classifier:
+    name_1: 
+    pretrained_F1: 
+    name_2: MLP
+    pretrained_F2: 
